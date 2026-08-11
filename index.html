@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikhil Yadav | Deep Space IDE Portfolio | B.Tech CSE SRM AP</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#09090b',
+            voidDeep: '#08080a',
+            spaceGlass: 'rgba(24, 24, 27, 0.5)',
+            spaceBorder: 'rgba(255, 255, 255, 0.1)',
+            nebulaPurple: '#a855f7',
+            nebulaCyan: '#38bdf8',
+            terminalGreen: '#10b981',
+            accent: '#6366f1'
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Lucide Icons (CDN wrapper) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Clean Linear/Vercel Aesthetic with Framer-Level Physics, 3D Tilt, & Magnetic Buttons -->
+  <style>
+    :root {
+      --ease-framer: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      background-color: #09090b;
+      color: #e4e4e7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Tactile SVG Grain Overlay */
+    .noise-bg {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Clean Vercel/Linear Dark Glassmorphism with Framer-Style Easing */
+    .space-glass {
+      background: rgba(24, 24, 27, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.5s var(--ease-framer);
+    }
+
+    .space-glass:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      background: rgba(24, 24, 27, 0.65);
+    }
+
+    /* 1. Interactive Spotlight Mouse-Tracking Cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(255, 255, 255, 0.08), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* 5. Smooth Framer-Style Easing on Hover Image Zoom-In */
+    .editable-img-wrapper img {
+      transition: transform 0.6s var(--ease-framer);
+    }
+    .editable-img-wrapper:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Refined Minimal Terminal Chrome Dots */
+    .chrome-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chrome-dots span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .dot-red { background-color: #f87171; }
+    .dot-yellow { background-color: #facc15; }
+    .dot-green { background-color: #34d399; }
+
+    /* Admin Editable Outlines */
+    .admin-active [contenteditable="true"] {
+      outline: 1px dashed rgba(255, 255, 255, 0.25);
+      outline-offset: 3px;
+      border-radius: 4px;
+      transition: background 0.15s, outline-color 0.15s;
+    }
+    .admin-active [contenteditable="true"]:hover {
+      outline-color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .admin-active [contenteditable="true"]:focus {
+      outline: 1px solid #ffffff;
+      background: rgba(24, 24, 27, 0.8);
+    }
+
+    /* Admin UI Overlay Buttons on hover */
+    .edit-overlay-btn {
+      display: none;
+    }
+    .admin-active .editable-img-wrapper:hover .edit-overlay-btn,
+    .admin-active .editable-link-wrapper:hover .edit-overlay-btn {
+      display: inline-flex;
+    }
+
+    /* Clean Minimalist Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+
+<body class="relative min-h-screen text-zinc-200 selection:bg-indigo-500/20 selection:text-white">
+
+  <!-- Tactile Grain Overlay (opacity: 0.03) across entire viewport -->
+  <div class="fixed inset-0 pointer-events-none z-50 opacity-[0.03] noise-bg"></div>
+
+  <!-- Static Starfield Canvas (No Continuous Animated Motion) -->
+  <canvas id="starfield" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-20"></canvas>
+
+  <!-- ========================================== -->
+  <!-- NAVIGATION BAR (STICKY HEADER)           -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-40 w-full bg-zinc-950/70 border-b border-white/5 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Logo / Brand Badge with Breadcrumb -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="px-3 py-1 rounded-md bg-zinc-900 border border-zinc-800 font-mono text-xs sm:text-sm text-zinc-300 flex items-center gap-1.5 shadow-sm group-hover:border-zinc-700 transition-all">
+          <span class="text-zinc-500 font-normal">~/</span>
+          <span class="text-white font-semibold tracking-tight font-sans" id="brand-name" data-path="header.brandName">nikhil-yadav</span>
+          <span class="text-zinc-400 font-normal font-mono" id="brand-domain" data-path="header.brandDomain">.dev</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="status-badge" data-path="header.statusBadge">SRM-AP CSE // READY</span>
+        </div>
+      </a>
+
+      <!-- Anchor Links (Sans-Serif Navigation Hierarchy) -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2 font-sans text-xs sm:text-sm font-medium">
+        <a href="#hero" class="px-3 py-1.5 rounded-lg hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400">#hero</a>
+        <a href="#about" class="px-3 py-1.5 rounded-lg hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400">#about</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-lg hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400">#projects</a>
+        <a href="#certifications" class="px-3 py-1.5 rounded-lg hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400">#certifications</a>
+        <a href="#embeds" class="px-3 py-1.5 rounded-lg hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400">#embeds</a>
+      </nav>
+
+      <!-- Right Actions & Secret Admin Trigger -->
+      <div class="flex items-center gap-4">
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-zinc-400 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+          <i class="fas fa-bars text-lg"></i>
+        </button>
+
+        <!-- SECRET ADMIN TRIGGER (Small White Circle Top-Right) -->
+        <div id="admin-trigger" 
+             title="Secret Admin Mode Trigger" 
+             class="w-2.5 h-2.5 bg-white/25 hover:bg-white/80 rounded-full cursor-pointer transition-all duration-200 hover:scale-125 magnetic-btn"
+             role="button" 
+             tabindex="0"
+             aria-label="Secret Admin Login Trigger">
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 font-sans text-sm font-medium">
+      <a href="#hero" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 text-zinc-400 hover:text-white">#hero</a>
+      <a href="#about" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 text-zinc-400 hover:text-white">#about</a>
+      <a href="#projects" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 text-zinc-400 hover:text-white">#projects</a>
+      <a href="#certifications" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 text-zinc-400 hover:text-white">#certifications</a>
+      <a href="#embeds" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 text-zinc-400 hover:text-white">#embeds</a>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN CONTENT AREA                        -->
+  <!-- ========================================== -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-24">
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: HERO (#hero)                  -->
+    <!-- ========================================== -->
+    <section id="hero" class="pt-6 pb-12 scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Left: Bio & Intro -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Terminal Breadcrumb indicator -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-zinc-900/80 border border-zinc-800 text-xs font-mono text-zinc-400 shadow-sm">
+            <span class="text-zinc-500">~/srm-ap/portfolio</span>
+            <span class="text-zinc-600">|</span>
+            <span id="hero-greeting" data-path="hero.greeting" class="font-sans text-zinc-300">Hello, World! I am</span>
+          </div>
+
+          <!-- Hero Name & Headline -->
+          <div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4 font-sans">
+              <!-- Strategic Accent Color Burst on key focus words -->
+              <span id="hero-name" class="bg-gradient-to-r from-white via-indigo-200 to-indigo-400 bg-clip-text text-transparent font-bold" data-path="hero.name">
+                Nikhil Yadav
+              </span>
+            </h1>
+            <p id="hero-headline" class="text-lg sm:text-2xl font-sans text-zinc-200 font-semibold leading-relaxed" data-path="hero.headline">
+              Incoming B.Tech CSE Student at SRM AP & Self-Taught Developer
+            </p>
+          </div>
+
+          <!-- Quick Bio (Solid zinc-400 Body Copy) -->
+          <p id="hero-bio" class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl font-sans" data-path="hero.bio">
+            Passionate about building high-performance web applications, CLI systems, and scalable cloud architectures. Turning complex computational problems into elegant, reliable software on the edge of tomorrow.
+          </p>
+
+          <!-- Quick Stats Pills -->
+          <div id="hero-stats-container" class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+            <!-- Dynamically populated stats -->
+          </div>
+
+          <!-- Call to Action & Social Media Links Subsection -->
+          <div id="hero-cta-container" class="flex flex-wrap items-center gap-3 pt-4">
+            <!-- Dynamically populated CTA buttons -->
+          </div>
+
+        </div>
+
+        <!-- Hero Right: Profile Photo in Clean 1px Border Frame -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative group editable-img-wrapper">
+            
+            <!-- Clean Terminal Card Border Frame (Spotlight & 3D Tilt Card) -->
+            <div class="relative space-glass p-4 rounded-xl border border-zinc-800 max-w-sm w-full bg-zinc-900/50 spotlight-card tilt-card">
+              <!-- Frame Header / IDE Chrome -->
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+                <div class="chrome-dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                </div>
+                <div class="font-mono text-[11px] text-zinc-500">profile_view.png</div>
+                <div class="font-mono text-[11px] text-zinc-400">100%</div>
+              </div>
+
+              <!-- Profile Image Display (Framer Hover Zoom-in scale(1.03)) -->
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-zinc-950 border border-zinc-800">
+                <img id="hero-profile-img" 
+                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                     alt="Nikhil Yadav - Developer Profile" 
+                     class="w-full h-full object-cover object-center transition duration-500" />
+                
+                <!-- Admin Edit Image Overlay Button -->
+                <button type="button" 
+                        class="edit-overlay-btn absolute top-2.5 right-2.5 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-700 hover:bg-zinc-800 text-white font-mono text-xs shadow-sm items-center gap-1.5 z-20 transition"
+                        onclick="event.stopPropagation(); event.preventDefault(); openImageEditModal('hero.profileImage')">
+                  <i class="fas fa-camera"></i> Edit Image URL
+                </button>
+              </div>
+
+              <!-- Minimal Badge Footnote -->
+              <div class="mt-3 pt-2 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-zinc-500">
+                <span>LOC: BHARUCH, IN</span>
+                <span class="text-zinc-400">SRM-AP CLASS OF '30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Featured Systems & Deployments Teaser Strip -->
+      <div class="mt-16 space-glass p-6 rounded-xl border border-zinc-800 bg-zinc-900/50 spotlight-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-zinc-800">
+          <div class="flex items-center gap-2 font-mono text-xs text-zinc-400 uppercase tracking-wider">
+            <i class="fas fa-terminal"></i>
+            <span>Featured Systems & Deployments Teaser</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <!-- Admin Add Teaser Button -->
+            <button type="button" 
+                    class="admin-only hidden px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs items-center gap-1.5 border border-zinc-700 shadow-sm"
+                    onclick="openAddItemModal('featuredTeasers')">
+              <i class="fas fa-plus"></i> Add Teaser Item
+            </button>
+            <a href="#projects" class="font-sans text-xs font-medium text-zinc-400 hover:text-white transition-colors flex items-center gap-1">
+              <span>View All Projects</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+        <div id="featured-projects-teaser" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Dynamically populated teaser cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: ABOUT / JOURNEY (#about)      -->
+    <!-- ========================================== -->
+    <section id="about" class="scroll-mt-24 space-y-12 border-t border-zinc-800/80 pt-16">
+      <!-- Section Title Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-4">
+        <div>
+          <div class="font-mono text-xs text-zinc-500 mb-1">~/about/journey</div>
+          <h2 class="text-3xl sm:text-4xl font-sans font-bold text-white flex items-center gap-3 tracking-tight">
+            <span class="text-zinc-500 font-mono text-2xl">01.</span>
+            <span>Why CS & My Journey</span>
+          </h2>
+        </div>
+        <div class="text-xs font-mono text-zinc-500 mt-2 sm:mt-0">
+          SYSTEM ARCHITECTURE & EDUCATION TIMELINE
+        </div>
+      </div>
+
+      <!-- "Why CS" IDE Narrative Window -->
+      <div class="space-glass rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900/50 shadow-sm spotlight-card tilt-card">
+        <div class="bg-zinc-950/80 px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+          <div class="chrome-dots">
+            <span class="dot-red"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-green"></span>
+          </div>
+          <div class="font-mono text-xs text-zinc-400">why_computer_science.md</div>
+          <div class="font-mono text-xs text-zinc-500">MARKDOWN // SRM-AP</div>
+        </div>
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4 space-y-4">
+            <!-- Strategic Indigo Accent Badge -->
+            <div class="inline-block px-3 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 font-mono text-xs">
+              PHILOSOPHY & MOTIVATION
+            </div>
+            <h3 id="why-cs-title" class="text-2xl font-sans font-bold text-white tracking-tight" data-path="about.whyCsTitle">
+              Why Computer Science & Systems Engineering
+            </h3>
+            <p class="text-xs font-mono text-zinc-500">
+              // From curious experimentation to algorithmic engineering at SRM University AP.
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <p id="why-cs-text" class="text-zinc-400 leading-relaxed text-base sm:text-lg bg-zinc-950/40 p-6 rounded-xl border border-zinc-800/80 font-sans" data-path="about.whyCsText">
+              My fascination with computer science started with a simple question: how do lines of text transform into living systems that power global communications, orbital mechanics, and artificial intelligence? Choosing B.Tech in Computer Science and Engineering at SRM University AP represents my dedication to understanding both low-level architecture and high-level cloud abstractions. I thrive in the intersection of algorithmic efficiency and intuitive human-computer interfaces.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education Timeline Section -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl font-sans font-bold text-white flex items-center gap-2">
+            <i class="fas fa-graduation-cap text-zinc-400"></i>
+            <span>Education Timeline</span>
+          </h3>
+          <!-- Admin Add Button -->
+          <button type="button" 
+                  class="admin-only hidden px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs items-center gap-1.5 border border-zinc-700 shadow-sm"
+                  onclick="openAddItemModal('education')">
+            <i class="fas fa-plus"></i> Add Education Item
+          </button>
+        </div>
+
+        <div id="education-list" class="space-y-4">
+          <!-- Dynamically populated education cards -->
+        </div>
+      </div>
+
+      <!-- Tech Stack Grid Section -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl font-sans font-bold text-white flex items-center gap-2">
+            <i class="fas fa-layer-group text-zinc-400"></i>
+            <span>Technical Capabilities & Stack</span>
+          </h3>
+          <!-- Admin Add Button -->
+          <button type="button" 
+                  class="admin-only hidden px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs items-center gap-1.5 border border-zinc-700 shadow-sm"
+                  onclick="openAddItemModal('techStack')">
+            <i class="fas fa-plus"></i> Add Tech Stack Item
+          </button>
+        </div>
+
+        <div id="tech-stack-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <!-- Dynamically populated tech stack cards -->
+        </div>
+      </div>
+
+      <!-- Beyond Code Section -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl font-sans font-bold text-white flex items-center gap-2">
+            <i class="fas fa-compass text-zinc-400"></i>
+            <span>Beyond Code: Hobbies & Creative Pursuits</span>
+          </h3>
+          <!-- Admin Add Button -->
+          <button type="button" 
+                  class="admin-only hidden px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs items-center gap-1.5 border border-zinc-700 shadow-sm"
+                  onclick="openAddItemModal('beyondCode')">
+            <i class="fas fa-plus"></i> Add Beyond Code Item
+          </button>
+        </div>
+
+        <div id="beyond-code-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Dynamically populated beyond-code cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: PROJECTS (#projects)          -->
+    <!-- ========================================== -->
+    <section id="projects" class="scroll-mt-24 space-y-8 border-t border-zinc-800/80 pt-16">
+      <!-- Section Title Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-4">
+        <div>
+          <div class="font-mono text-xs text-zinc-500 mb-1">~/projects/showcase</div>
+          <h2 class="text-3xl sm:text-4xl font-sans font-bold text-white flex items-center gap-3 tracking-tight">
+            <span class="text-zinc-500 font-mono text-2xl">02.</span>
+            <span>Featured Projects & Deployments</span>
+          </h2>
+        </div>
+        <!-- Admin Add Project Button -->
+        <div class="flex items-center gap-3 mt-3 sm:mt-0">
+          <button type="button" 
+                  class="admin-only hidden px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs items-center gap-1.5 border border-zinc-700 shadow-sm"
+                  onclick="openAddItemModal('projects')">
+            <i class="fas fa-plus"></i> Add New Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Buttons Bar -->
+      <div id="project-filters" class="flex flex-wrap items-center gap-2 pb-2">
+        <!-- Dynamically populated filter buttons -->
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Dynamically populated projects -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 4: CERTIFICATIONS (#certifications)-->
+    <!-- ========================================== -->
+    <section id="certifications" class="scroll-mt-24 space-y-8 border-t border-zinc-800/80 pt-16">
+      <!-- Section Title Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-4">
+        <div>
+          <div class="font-mono text-xs text-zinc-500 mb-1">~/certifications/awards</div>
+          <h2 class="text-3xl sm:text-4xl font-sans font-bold text-white flex items-center gap-3 tracking-tight">
+            <span class="text-zinc-500 font-mono text-2xl">03.</span>
+            <span>Certifications & Awards</span>
+          </h2>
+        </div>
+        <!-- Admin Add Certification Button -->
+        <div class="flex items-center gap-3 mt-3 sm:mt-0">
+          <button type="button" 
+                  class="admin-only hidden px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs items-center gap-1.5 border border-zinc-700 shadow-sm"
+                  onclick="openAddItemModal('certifications')">
+            <i class="fas fa-plus"></i> Add Certification/Award
+          </button>
+        </div>
+      </div>
+
+      <!-- Certifications & Awards Grid -->
+      <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Dynamically populated certification cards -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 5: DYNAMIC EMBEDS (#embeds)      -->
+    <!-- ========================================== -->
+    <section id="embeds" class="scroll-mt-24 space-y-8 border-t border-zinc-800/80 pt-16">
+      <!-- Section Title Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-800 pb-4">
+        <div>
+          <div class="font-mono text-xs text-zinc-500 mb-1">~/embeds/widget-deck</div>
+          <h2 class="text-3xl sm:text-4xl font-sans font-bold text-white flex items-center gap-3 tracking-tight">
+            <span class="text-zinc-500 font-mono text-2xl">04.</span>
+            <span>Dynamic Command Embeds & Widgets</span>
+          </h2>
+        </div>
+        <!-- Admin Add Embed Button -->
+        <div class="flex items-center gap-3 mt-3 sm:mt-0">
+          <button type="button" 
+                  class="admin-only hidden px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs items-center gap-1.5 border border-zinc-700 shadow-sm"
+                  onclick="openAddItemModal('embeds')">
+            <i class="fas fa-plus"></i> Add New Embed
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Embeds Container -->
+      <div id="embeds-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Dynamically populated raw HTML/iFrame embeds -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- FOOTER                                     -->
+  <!-- ========================================== -->
+  <footer class="relative z-10 space-glass border-t border-zinc-800/80 mt-24 py-12 bg-zinc-950/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 font-sans text-xs text-zinc-500">
+      <div class="flex items-center gap-3">
+        <!-- Static Solid Dot (Zero Motion Animation) -->
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="footer-copyright" data-path="footer.copyrightText">
+          © 2026 Nikhil Yadav. All systems operational. Designed for SRM AP B.Tech CSE.
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <span id="footer-tech" data-path="footer.techText" class="text-zinc-500">
+          Built with Vanilla JS, Tailwind CSS, HTML5 Canvas & Firebase v12 SDK.
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- ADMIN BOTTOM CONTROL BAR (Fixed)         -->
+  <!-- ========================================== -->
+  <div id="admin-control-bar" 
+       class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 hidden items-center gap-3 px-6 py-3 rounded-2xl bg-zinc-950/95 border border-zinc-800 shadow-2xl backdrop-blur-xl font-sans text-xs sm:text-sm font-medium">
+    <div class="flex items-center gap-2 text-zinc-200 font-bold border-r border-zinc-800 pr-4">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span>🛠️ Admin Mode Active</span>
+    </div>
+    
+    <button type="button" 
+            id="admin-save-btn" 
+            class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold flex items-center gap-2 shadow-sm transition">
+      <i class="fas fa-save"></i>
+      <span>💾 Save All Changes to Firebase</span>
+    </button>
+
+    <button type="button" 
+            id="admin-reload-btn" 
+            class="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 flex items-center gap-1.5 transition"
+            title="Reload latest state from Firestore">
+      <i class="fas fa-sync-alt"></i>
+      <span class="hidden sm:inline">Reload</span>
+    </button>
+
+    <button type="button" 
+            id="admin-logout-btn" 
+            class="px-3 py-2 rounded-lg bg-red-600/90 hover:bg-red-600 text-white flex items-center gap-1.5 transition">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>🚪 Logout</span>
+    </button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADMIN LOGIN                       -->
+  <!-- ========================================== -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-md">
+    <div class="space-glass p-8 rounded-2xl border border-zinc-800 max-w-md w-full shadow-2xl space-y-6 relative bg-zinc-900/90">
+      <button type="button" onclick="closeLoginModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white">
+        <i class="fas fa-times text-lg"></i>
+      </button>
+
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-white text-xl">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h3 class="text-2xl font-sans font-bold text-white tracking-tight">Admin Command Deck</h3>
+        <p class="text-xs font-sans text-zinc-400">
+          Authenticate with Firebase to unlock live contenteditable CMS & Firestore persistence.
+        </p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">EMAIL ADDRESS</label>
+          <input type="email" 
+                 id="admin-email" 
+                 placeholder="Enter admin email..." 
+                 required 
+                 class="w-full px-4 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white font-mono text-sm focus:outline-none focus:border-zinc-500 transition" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">PASSWORD</label>
+          <input type="password" 
+                 id="admin-password" 
+                 placeholder="••••••••••••" 
+                 required 
+                 class="w-full px-4 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white font-mono text-sm focus:outline-none focus:border-zinc-500 transition" />
+        </div>
+
+        <div id="login-error-msg" class="hidden text-xs font-mono text-red-400 bg-red-500/10 p-3 rounded border border-red-500/30">
+        </div>
+
+        <button type="submit" 
+                class="w-full py-3 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-sans font-semibold shadow-sm transition">
+          <i class="fas fa-key mr-2"></i> Authenticate with Firebase
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: UNIVERSAL IMAGE URL EDITOR        -->
+  <!-- ========================================== -->
+  <div id="image-edit-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-md">
+    <div class="space-glass p-6 rounded-2xl border border-zinc-800 max-w-md w-full shadow-2xl space-y-4 relative bg-zinc-900/90">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h4 class="font-sans text-base font-bold text-white flex items-center gap-2">
+          <i class="fas fa-camera text-zinc-400"></i>
+          <span>Edit Image URL</span>
+        </h4>
+        <button type="button" onclick="closeImageEditModal()" class="text-zinc-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="image-edit-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">NEW IMAGE URL (HTTP/HTTPS OR UNSPLASH)</label>
+          <input type="url" 
+                 id="edit-image-url-input" 
+                 required 
+                 placeholder="https://images.unsplash.com/..." 
+                 class="w-full px-4 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white font-mono text-sm focus:outline-none focus:border-zinc-500" />
+        </div>
+
+        <!-- Preview box -->
+        <div class="p-2 rounded bg-zinc-950/50 border border-zinc-800 flex justify-center">
+          <img id="edit-image-preview" src="" alt="Preview" class="h-28 object-contain rounded" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeImageEditModal()" class="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-300 font-sans text-xs">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-sans text-xs font-semibold shadow-sm">
+            Save Image URL
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: HERO CTA / SOCIAL LINK EDITOR     -->
+  <!-- ========================================== -->
+  <div id="cta-edit-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-md">
+    <div class="space-glass p-6 rounded-2xl border border-zinc-800 max-w-md w-full shadow-2xl space-y-4 relative bg-zinc-900/90">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h4 class="font-sans text-base font-bold text-white flex items-center gap-2">
+          <i class="fas fa-link text-zinc-400"></i>
+          <span>Edit Hero Link / CTA Button</span>
+        </h4>
+        <button type="button" onclick="closeCtaEditModal()" class="text-zinc-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="cta-edit-form" class="space-y-4 font-mono text-xs">
+        <div>
+          <label class="block text-zinc-400 mb-1">BUTTON / LINK LABEL</label>
+          <input type="text" 
+                 id="edit-cta-label" 
+                 required 
+                 placeholder="Explore GitHub / Get In Touch"
+                 class="w-full px-3 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">TARGET URL (HREF OR MAILTO)</label>
+          <input type="text" 
+                 id="edit-cta-url" 
+                 required 
+                 placeholder="https://github.com/... or mailto:email@domain.com"
+                 class="w-full px-3 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">ICON CLASS (FontAwesome)</label>
+          <input type="text" 
+                 id="edit-cta-icon" 
+                 placeholder="fab fa-github / fas fa-paper-plane"
+                 class="w-full px-3 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">BUTTON STYLE</label>
+          <select id="edit-cta-style" class="w-full px-3 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white text-sm focus:outline-none focus:border-zinc-500">
+            <option value="true">Primary (Electric Indigo Accent)</option>
+            <option value="false">Secondary (Muted Dark Border)</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-zinc-800">
+          <button type="button" onclick="closeCtaEditModal()" class="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-300 font-sans">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-sans font-semibold shadow-sm">
+            Save CTA / Link
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: UNIVERSAL LINK EDITOR (Projects)  -->
+  <!-- ========================================== -->
+  <div id="link-edit-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-md">
+    <div class="space-glass p-6 rounded-2xl border border-zinc-800 max-w-md w-full shadow-2xl space-y-4 relative bg-zinc-900/90">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h4 class="font-sans text-base font-bold text-white flex items-center gap-2">
+          <i class="fas fa-link text-zinc-400"></i>
+          <span>Edit Project Link</span>
+        </h4>
+        <button type="button" onclick="closeLinkEditModal()" class="text-zinc-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="link-edit-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">BUTTON / LINK LABEL</label>
+          <input type="text" 
+                 id="edit-link-label-input" 
+                 required 
+                 class="w-full px-4 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white font-mono text-sm focus:outline-none focus:border-zinc-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">TARGET URL (HREF OR #SECTION)</label>
+          <input type="text" 
+                 id="edit-link-url-input" 
+                 required 
+                 class="w-full px-4 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-white font-mono text-sm focus:outline-none focus:border-zinc-500" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeLinkEditModal()" class="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-300 font-sans text-xs">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-sans text-xs font-semibold shadow-sm">
+            Save Link
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADD NEW ITEM (Dynamic List Add)   -->
+  <!-- ========================================== -->
+  <div id="add-item-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-md">
+    <div class="space-glass p-6 rounded-2xl border border-zinc-800 max-w-lg w-full shadow-2xl space-y-4 relative max-h-[90vh] overflow-y-auto bg-zinc-900/90">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h4 id="add-item-modal-title" class="font-sans text-base font-bold text-white flex items-center gap-2">
+          <i class="fas fa-plus-circle text-zinc-400"></i>
+          <span>Add New Item</span>
+        </h4>
+        <button type="button" onclick="closeAddItemModal()" class="text-zinc-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="add-item-form" class="space-y-4 font-mono text-xs">
+        <div id="add-item-fields-container" class="space-y-3">
+          <!-- Dynamically injected fields based on item type -->
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4 border-t border-zinc-800">
+          <button type="button" onclick="closeAddItemModal()" class="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-300 font-sans">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-sans font-semibold shadow-sm">
+            Add to Section
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TOAST NOTIFICATION                         -->
+  <!-- ========================================== -->
+  <div id="toast" class="fixed top-6 right-6 z-50 hidden max-w-sm px-5 py-3 rounded-xl shadow-2xl font-sans text-xs flex items-center gap-3 transition-all duration-300 border backdrop-blur-xl">
+    <span id="toast-icon" class="text-base"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODULAR JAVASCRIPT (ES MODULES)            -->
+  <!-- ========================================== -->
+  <script type="module">
+    // ----------------------------------------------------
+    // 1. FIREBASE CONFIGURATION & INITIALIZATION (EXACT)
+    // ----------------------------------------------------
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-analytics.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB80Il7zf6L__MkcBDoi5Gnos7XfYd1wew",
+      authDomain: "nikhil-yadav-2008.firebaseapp.com",
+      projectId: "nikhil-yadav-2008",
+      storageBucket: "nikhil-yadav-2008.firebasestorage.app",
+      messagingSenderId: "608581573299",
+      appId: "1:608581573299:web:5cd7b12c69c6727e6c2ec6",
+      measurementId: "G-NGL4NWHHRH"
+    };
+
+    let app, analytics, auth, db;
+    try {
+      app = initializeApp(firebaseConfig);
+      analytics = getAnalytics(app);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      console.log("🔥 Firebase Web SDK v12.17.1 Initialized Successfully");
+    } catch (err) {
+      console.warn("Firebase initialization warning (fallback to local state active):", err);
+    }
+
+    // ----------------------------------------------------
+    // 2. COMPLETE INITIAL / DEFAULT PORTFOLIO DATA STATE
+    // ----------------------------------------------------
+    const defaultPortfolioData = {
+      header: {
+        brandName: "nikhil-yadav",
+        brandDomain: ".dev",
+        statusBadge: "SRM-AP CSE // READY"
+      },
+      hero: {
+        greeting: "Hello, World! I am",
+        name: "Nikhil Yadav",
+        headline: "Incoming B.Tech CSE Student at SRM AP & Self-Taught Developer",
+        bio: "Passionate about building high-performance web applications, CLI systems, and scalable cloud architectures. Turning complex computational problems into elegant, reliable software on the edge of tomorrow.",
+        profileImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        stats: [
+          { label: "Incoming Degree", value: "B.Tech CSE @ SRM AP" },
+          { label: "Focus Areas", value: "Full-Stack & Systems" },
+          { label: "Open Source", value: "Active Contributor" }
+        ],
+        ctaButtons: [
+          {
+            id: "cta-1",
+            label: "Explore GitHub",
+            url: "https://github.com/nikhil-yadav",
+            icon: "fab fa-github",
+            primary: true
+          },
+          {
+            id: "cta-2",
+            label: "LinkedIn Profile",
+            url: "https://linkedin.com/in/nikhil-yadav",
+            icon: "fab fa-linkedin",
+            primary: false
+          },
+          {
+            id: "cta-3",
+            label: "Download Resume",
+            url: "#about",
+            icon: "fas fa-file-alt",
+            primary: false
+          },
+          {
+            id: "cta-4",
+            label: "Get In Touch",
+            url: "mailto:admin@nikhil-portfolio.dev",
+            icon: "fas fa-paper-plane",
+            primary: false
+          }
+        ],
+        featuredTeasers: [
+          {
+            id: "ft-1",
+            title: "Space-Time CLI Orbit Simulator",
+            category: "CLI Tools",
+            summary: "A high-performance terminal simulator built in C++ to model n-body orbital mechanics and celestial physics in real-time."
+          },
+          {
+            id: "ft-2",
+            title: "Sci-Fi Command Deck Jamstack Portfolio",
+            category: "Web",
+            summary: "Single-file production portfolio with live Firestore CMS editing, dynamic glassmorphic UI, and starfield canvas animations."
+          },
+          {
+            id: "ft-3",
+            title: "Neural Net Visualizer Web App",
+            category: "Hackathons",
+            summary: "Interactive educational visualization tool designed at campus hackathon to explain forward propagation and gradient descent."
+          }
+        ]
+      },
+      about: {
+        whyCsTitle: "Why Computer Science & Systems Engineering",
+        whyCsText: "My fascination with computer science started with a simple question: how do lines of text transform into living systems that power global communications, orbital mechanics, and artificial intelligence? Choosing B.Tech in Computer Science and Engineering at SRM University AP represents my dedication to understanding both low-level architecture and high-level cloud abstractions. I thrive in the intersection of algorithmic efficiency and intuitive human-computer interfaces.",
+        education: [
+          {
+            id: "edu-1",
+            period: "2026 - 2030 (Expected)",
+            institution: "SRM University, Andhra Pradesh (SRM AP)",
+            degree: "B.Tech in Computer Science & Engineering",
+            details: "Incoming freshman focusing on Core CS, Data Structures & Algorithms, Distributed Systems, and Modern Jamstack Web Architecture."
+          },
+          {
+            id: "edu-2",
+            period: "2024 - 2026",
+            institution: "Senior Secondary Education (Class XII)",
+            degree: "Physics, Chemistry, Mathematics & Computer Science",
+            details: "Graduated with top academic honors; led high school coding club and participated in national programming olympiads."
+          }
+        ],
+        techStack: [
+          { id: "tech-1", name: "Python", category: "Languages", icon: "fab fa-python", level: "Advanced" },
+          { id: "tech-2", name: "C++", category: "Languages", icon: "fas fa-code", level: "Intermediate" },
+          { id: "tech-3", name: "HTML5 & CSS3", category: "Languages", icon: "fab fa-html5", level: "Advanced" },
+          { id: "tech-4", name: "JavaScript / ES6+", category: "Languages", icon: "fab fa-js", level: "Advanced" },
+          { id: "tech-5", name: "Git & GitHub", category: "Tools & OS", icon: "fab fa-git-alt", level: "Advanced" },
+          { id: "tech-6", name: "Linux / Bash", category: "Tools & OS", icon: "fab fa-linux", level: "Intermediate" },
+          { id: "tech-7", name: "Firebase (Auth/Firestore)", category: "Cloud & DB", icon: "fas fa-fire", level: "Advanced" },
+          { id: "tech-8", name: "Tailwind CSS", category: "Frameworks", icon: "fab fa-css3-alt", level: "Advanced" },
+          { id: "tech-9", name: "Docker / Containers", category: "Tools & OS", icon: "fab fa-docker", level: "Advanced" },
+          { id: "tech-10", name: "PostgreSQL / NoSQL", category: "Cloud & DB", icon: "fas fa-database", level: "Advanced" },
+          { id: "tech-11", name: "React / Next.js", category: "Frameworks", icon: "fab fa-react", level: "Advanced" }
+        ],
+        beyondCode: [
+          { id: "bc-1", title: "Astronautics & Sci-Fi", category: "Science & Aerospace", desc: "Passionate about orbital mechanics, aerospace tech, and sci-fi world-building.", icon: "fas fa-rocket" },
+          { id: "bc-2", title: "Competitive Chess", category: "Strategy & Mind Sports", desc: "Sharpening strategic thinking, tactical foresight, and decision-making under time constraints.", icon: "fas fa-chess" },
+          { id: "bc-3", title: "Open Source Tinkering", category: "Linux & Hardware", desc: "Building custom Linux dotfiles, CLI productivity tools, and experimenting with hardware.", icon: "fas fa-terminal" },
+          { id: "bc-4", title: "Astrophotography & Space", category: "Science & Aerospace", desc: "Capturing deep-space nebulas and tracking low Earth orbit satellites.", icon: "fas fa-user-astronaut" },
+          { id: "bc-5", title: "Algorithmic Puzzle Solving", category: "Strategy & Mind Sports", desc: "Competing in speed-coding Olympiads and solving mathematical brain-teasers.", icon: "fas fa-puzzle-piece" }
+        ]
+      },
+      projectCategories: ["Web", "CLI Tools", "C++/Systems", "Hackathons"],
+      projects: [
+        {
+          id: "proj-1",
+          title: "Space-Time CLI Orbit Simulator",
+          category: "CLI Tools",
+          summary: "A high-performance terminal simulator built in C++ to model n-body orbital mechanics and celestial physics in real-time.",
+          image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+          tags: ["C++", "CLI Tools", "Physics", "Algorithms"],
+          demoUrl: "https://github.com/nikhil-yadav/space-time-cli",
+          repoUrl: "https://github.com/nikhil-yadav/space-time-cli"
+        },
+        {
+          id: "proj-2",
+          title: "Sci-Fi Command Deck Jamstack Portfolio",
+          category: "Web",
+          summary: "Single-file production portfolio with live Firestore CMS editing, dynamic glassmorphic UI, and starfield canvas animations.",
+          image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+          tags: ["JavaScript", "Tailwind CSS", "Firebase v12", "HTML5 Canvas"],
+          demoUrl: "#hero",
+          repoUrl: "https://github.com/nikhil-yadav/portfolio"
+        },
+        {
+          id: "proj-3",
+          title: "Neural Net Visualizer Web App",
+          category: "Hackathons",
+          summary: "Interactive educational visualization tool designed at campus hackathon to explain forward propagation and gradient descent.",
+          image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+          tags: ["HTML/CSS", "JavaScript ES6", "Canvas API", "Math"],
+          demoUrl: "https://github.com/nikhil-yadav/neural-visualizer",
+          repoUrl: "https://github.com/nikhil-yadav/neural-visualizer"
+        },
+        {
+          id: "proj-4",
+          title: "AP-Connect Campus Collab Hub",
+          category: "Web",
+          summary: "A decentralized student resource & project showcase board tailored for SRM University AP campus developers.",
+          image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+          tags: ["Firebase", "JavaScript", "Tailwind", "REST API"],
+          demoUrl: "https://github.com/nikhil-yadav/ap-connect",
+          repoUrl: "https://github.com/nikhil-yadav/ap-connect"
+        },
+        {
+          id: "proj-5",
+          title: "AI Autonomous Drone Navigation",
+          category: "Hackathons",
+          summary: "Embedded C++ and Python computer vision system for real-time obstacle avoidance and path planning.",
+          image: "https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&w=800&q=80",
+          tags: ["C++", "Python", "OpenCV", "ROS2"],
+          demoUrl: "https://github.com/nikhil-yadav",
+          repoUrl: "https://github.com/nikhil-yadav"
+        },
+        {
+          id: "proj-6",
+          title: "Quantum Circuit Algorithm Engine",
+          category: "C++/Systems",
+          summary: "High-performance C++ simulation engine for modeling and testing 16-qubit quantum logic gates.",
+          image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+          tags: ["C++", "Physics", "Linear Algebra", "CLI"],
+          demoUrl: "https://github.com/nikhil-yadav",
+          repoUrl: "https://github.com/nikhil-yadav"
+        }
+      ],
+      certifications: [
+        {
+          id: "cert-1",
+          title: "CS50x: Introduction to Computer Science",
+          issuer: "Harvard University / edX",
+          date: "2025",
+          description: "Completed intensive coursework in C, Python, SQL, web development, data structures, and computer science fundamentals.",
+          image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "cert-2",
+          title: "Full-Stack Jamstack Architecture Specialist",
+          issuer: "Frontend Masters & Cloud Native Group",
+          date: "2026",
+          description: "Mastered serverless web applications, API integrations, edge functions, and real-time NoSQL database security.",
+          image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "cert-3",
+          title: "National Science & Informatics Olympiad Finalist",
+          issuer: "National Tech Olympiad Committee",
+          date: "2024",
+          description: "Awarded Certificate of Distinction for top percentile performance in computational reasoning and algorithmic puzzles.",
+          image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "cert-4",
+          title: "AWS Certified Cloud Practitioner",
+          issuer: "Amazon Web Services (AWS)",
+          date: "2026",
+          description: "Demonstrated technical expertise in serverless cloud infrastructure, edge functions, and IAM security.",
+          image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: "cert-5",
+          title: "Google Summer of Code Contributor",
+          issuer: "Google Open Source Program",
+          date: "2025",
+          description: "Selected contributor for high-performance C++ systems engineering and distributed compiler toolchains.",
+          image: "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=600&q=80"
+        }
+      ],
+      embeds: [
+        {
+          id: "emb-1",
+          title: "Live Developer Terminal Feed",
+          type: "html",
+          code: `<div class="p-4 bg-slate-950/90 rounded-lg border border-slate-700/60 font-mono text-sm text-cyan-400 shadow-inner">
+  <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800 text-xs text-slate-400">
+    <div class="flex items-center gap-1.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+      <span class="ml-2">bash — srm-ap-status.sh</span>
+    </div>
+    <span class="text-purple-400 text-[10px]">TTY1</span>
+  </div>
+  <p class="text-purple-400">> nikhil-cli status --campus srm-ap --year 2026</p>
+  <p class="text-slate-300">✔ Campus Enrollment: B.Tech CSE (Class of 2030)</p>
+  <p class="text-slate-300">✔ Core Focus: Systems, Jamstack & Cloud Architecture</p>
+  <p class="text-emerald-400 font-semibold">● STATUS: READY FOR RESEARCH & HACKATHON TEAMS</p>
+</div>`
+        },
+        {
+          id: "emb-2",
+          title: "GitHub Contribution Graph & Open Source Summary",
+          type: "html",
+          code: `<div class="p-4 bg-slate-950/90 rounded-lg border border-slate-700/60 font-mono text-center space-y-3">
+  <p class="text-xs text-purple-300">// OPEN SOURCE ENGAGEMENT & STATS</p>
+  <div class="grid grid-cols-3 gap-2">
+    <div class="p-3 bg-slate-900/80 rounded border border-purple-500/30">
+      <div class="text-cyan-400 text-lg font-bold">18+</div>
+      <div class="text-[10px] text-slate-400">Repositories</div>
+    </div>
+    <div class="p-3 bg-slate-900/80 rounded border border-cyan-500/30">
+      <div class="text-purple-400 text-lg font-bold">C++ / JS</div>
+      <div class="text-[10px] text-slate-400">Primary Langs</div>
+    </div>
+    <div class="p-3 bg-slate-900/80 rounded border border-emerald-500/30">
+      <div class="text-emerald-400 text-lg font-bold">SRM AP</div>
+      <div class="text-[10px] text-slate-400">Incoming CSE</div>
+    </div>
+  </div>
+  <div class="text-xs text-slate-400 pt-1 border-t border-slate-800">
+    ⚡ High-Performance Systems & Web Engineering
+  </div>
+</div>`
+        },
+        {
+          id: "emb-3",
+          title: "Campus Edge & Cloud Deployment Status",
+          type: "html",
+          code: `<div class="p-4 bg-slate-950/90 rounded-lg border border-slate-700/60 font-mono text-sm text-cyan-400 shadow-inner">
+  <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800 text-xs text-slate-400">
+    <div class="flex items-center gap-1.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+      <span class="ml-2">srm-ap-edge-monitor.sh</span>
+    </div>
+    <span class="text-emerald-400 text-[10px]">PING: 14ms</span>
+  </div>
+  <p class="text-purple-400">> edge-cli monitor --zone srm-ap-cluster-1</p>
+  <p class="text-slate-300">✔ Primary Cloud Relay: ACTIVE (Bharuch/Andhra Edge)</p>
+  <p class="text-slate-300">✔ Firestore Live Replication: SYNCED [portfolio/content]</p>
+  <p class="text-emerald-400 font-semibold">● EDGE NODES OPERATIONAL & RESPONSIVE</p>
+</div>`
+        }
+      ],
+      footer: {
+        copyrightText: "© 2026 Nikhil Yadav. All systems operational. Designed for SRM AP B.Tech CSE.",
+        techText: "Built with Vanilla JS, Tailwind CSS, HTML5 Canvas & Firebase v12 SDK."
+      }
+    };
+
+    // Global state object
+    let portfolioData = JSON.parse(JSON.stringify(defaultPortfolioData));
+    let isAdminActive = false;
+    let currentFilter = "All";
+
+    // ----------------------------------------------------
+    // 3. FIRESTORE PERSISTENCE ENGINE (LOAD & SAVE)
+    // ----------------------------------------------------
+    async function loadFromFirestore() {
+      const cached = localStorage.getItem('portfolio_content_backup');
+      let localData = null;
+      if (cached) {
+        try {
+          localData = JSON.parse(cached);
+          portfolioData = localData;
+        } catch (e) {
+          console.error("Cache parse error", e);
+        }
+      }
+
+      if (!db) {
+        renderSite();
+        return;
+      }
+
+      try {
+        const docRef = doc(db, "portfolio", "content");
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          console.log("📥 Loaded live content from Firebase Firestore!");
+          const data = docSnap.data();
+          // Never overwrite newer local additions/deletions with an older Firestore document
+          if (!localData || !localData._lastModified || (data._lastModified && data._lastModified >= localData._lastModified)) {
+            portfolioData = { ...defaultPortfolioData, ...data };
+            localStorage.setItem('portfolio_content_backup', JSON.stringify(portfolioData));
+          } else {
+            console.log("ℹ️ Local storage has more recent edits than Firestore. Using local state.");
+          }
+        } else {
+          console.log("ℹ️ No Firestore document yet at portfolio/content. Using default state.");
+        }
+      } catch (err) {
+        console.warn("Could not fetch from Firestore (possibly offline or security rules). Using default/cached state.", err.message);
+      }
+      renderSite();
+    }
+
+    async function saveToFirestore() {
+      if (!isAdminActive) {
+        showToast("error", "Unauthorized: Must be logged in as admin to save.");
+        return;
+      }
+
+      portfolioData._lastModified = Date.now();
+      syncAllEditableTextsToState();
+      localStorage.setItem('portfolio_content_backup', JSON.stringify(portfolioData));
+
+      if (!db) {
+        showToast("success", "Saved to local cache (Firebase DB not initialized).");
+        return;
+      }
+
+      try {
+        const docRef = doc(db, "portfolio", "content");
+        await setDoc(docRef, portfolioData);
+        showToast("success", "✅ All portfolio changes saved to Firebase Firestore!");
+      } catch (err) {
+        console.error("Firestore Save Error:", err);
+        showToast("error", "Failed to save to Firebase: " + err.message);
+      }
+    }
+
+    async function autoSaveToFirebase(successMsg) {
+      portfolioData._lastModified = Date.now();
+      syncAllEditableTextsToState();
+      localStorage.setItem('portfolio_content_backup', JSON.stringify(portfolioData));
+      
+      if (db && isAdminActive) {
+        try {
+          const docRef = doc(db, "portfolio", "content");
+          await setDoc(docRef, portfolioData);
+          showToast("success", `✅ ${successMsg} Saved to Firebase!`);
+        } catch (err) {
+          console.error("AutoSave Error:", err);
+          showToast("error", `Saved locally. Firebase error: ${err.message}`);
+        }
+      } else {
+        showToast("success", `✅ ${successMsg} Saved locally.`);
+      }
+    }
+
+    // ----------------------------------------------------
+    // 4. RENDERING ENGINE (DYNAMIC DOM POPULATION)
+    // ----------------------------------------------------
+    function renderSite() {
+      // Ensure all objects and arrays exist before rendering so .map() or property access never throws
+      portfolioData.header = portfolioData.header || defaultPortfolioData.header;
+      portfolioData.hero = portfolioData.hero || defaultPortfolioData.hero;
+      portfolioData.hero.stats = portfolioData.hero.stats || defaultPortfolioData.hero.stats;
+      portfolioData.hero.ctaButtons = portfolioData.hero.ctaButtons || defaultPortfolioData.hero.ctaButtons;
+      portfolioData.hero.featuredTeasers = portfolioData.hero.featuredTeasers || defaultPortfolioData.hero.featuredTeasers;
+      portfolioData.about = portfolioData.about || defaultPortfolioData.about;
+      portfolioData.about.education = portfolioData.about.education || defaultPortfolioData.about.education;
+      portfolioData.about.techStack = portfolioData.about.techStack || defaultPortfolioData.about.techStack;
+      portfolioData.about.beyondCode = portfolioData.about.beyondCode || defaultPortfolioData.about.beyondCode;
+      portfolioData.projectCategories = portfolioData.projectCategories || defaultPortfolioData.projectCategories;
+      portfolioData.projects = portfolioData.projects || defaultPortfolioData.projects;
+      portfolioData.certifications = portfolioData.certifications || defaultPortfolioData.certifications;
+      portfolioData.embeds = portfolioData.embeds || defaultPortfolioData.embeds;
+      portfolioData.footer = portfolioData.footer || defaultPortfolioData.footer;
+
+      // Render Header
+      document.getElementById("brand-name").textContent = portfolioData.header.brandName;
+      document.getElementById("brand-domain").textContent = portfolioData.header.brandDomain;
+      document.getElementById("status-badge").textContent = portfolioData.header.statusBadge;
+
+      // Render Hero
+      document.getElementById("hero-greeting").textContent = portfolioData.hero.greeting;
+      document.getElementById("hero-name").textContent = portfolioData.hero.name;
+      document.getElementById("hero-headline").textContent = portfolioData.hero.headline;
+      document.getElementById("hero-bio").textContent = portfolioData.hero.bio;
+      document.getElementById("hero-profile-img").src = portfolioData.hero.profileImage;
+
+      // Render Hero Stats
+      const statsContainer = document.getElementById("hero-stats-container");
+      statsContainer.innerHTML = portfolioData.hero.stats.map((st, i) => `
+        <div class="space-glass px-4 py-3 rounded-xl border border-white/10 spotlight-card tilt-card">
+          <div class="text-[10px] font-mono text-zinc-400 uppercase tracking-wider" data-path="hero.stats.${i}.label">${st.label}</div>
+          <div class="text-xs sm:text-sm font-sans font-semibold text-white mt-1" data-path="hero.stats.${i}.value">${st.value}</div>
+        </div>
+      `).join("");
+
+      // Render Hero CTAs & Social Media Links (Primary Electric Indigo Accent + Magnetic CTA buttons)
+      const ctaContainer = document.getElementById("hero-cta-container");
+      ctaContainer.innerHTML = (portfolioData.hero.ctaButtons || []).map((btn, idx) => `
+        <div class="inline-flex items-center gap-1.5 group/cta relative">
+          <a href="${btn.url}" 
+             target="${btn.url.startsWith('http') ? '_blank' : '_self'}"
+             rel="noopener noreferrer"
+             class="magnetic-btn ${btn.primary 
+               ? 'px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-sans text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/20 border border-indigo-500/30 transition-all duration-150 flex items-center gap-2' 
+               : 'px-5 py-2.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white font-sans text-xs sm:text-sm font-medium transition-all duration-150 flex items-center gap-2'}">
+            <i class="${btn.icon || 'fas fa-link'}"></i>
+            <span>${btn.label}</span>
+          </a>
+          
+          <!-- Admin Edit Button -->
+          <button type="button" 
+                  class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 font-sans text-xs shadow-sm items-center gap-1 transition"
+                  onclick="event.stopPropagation(); event.preventDefault(); openCtaEditModal(${idx})">
+            <i class="fas fa-pencil"></i> Edit
+          </button>
+          
+          <!-- Admin Delete Button -->
+          <button type="button" 
+                  class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-600 text-white font-sans text-xs shadow-sm items-center gap-1 transition"
+                  onclick="deleteCollectionItem('ctaButtons', '${btn.id}')">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      `).join("");
+
+      if (isAdminActive) {
+        ctaContainer.innerHTML += `
+          <button type="button" 
+                  onclick="openAddItemModal('ctaButtons')" 
+                  class="admin-only px-4 py-2.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 font-sans text-xs font-medium transition inline-flex items-center gap-1.5 shadow-sm">
+            <i class="fas fa-plus"></i> Add Link / CTA
+          </button>
+        `;
+      }
+
+      // Render Featured Systems & Deployments Teaser
+      const teaserContainer = document.getElementById("featured-projects-teaser");
+      const teasers = portfolioData.hero.featuredTeasers || [];
+      teaserContainer.innerHTML = teasers.map((ft, idx) => `
+        <div class="space-glass p-5 rounded-xl border border-zinc-800 relative group flex flex-col justify-between spotlight-card tilt-card">
+          <div>
+            <div class="flex items-center justify-between mb-1.5 gap-2">
+              <span class="text-xs font-sans font-semibold text-white group-hover:text-zinc-200 transition" data-path="hero.featuredTeasers.${idx}.title">${ft.title}</span>
+              <span class="text-[10px] font-mono text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 px-2 py-0.5 rounded-md shrink-0" data-path="hero.featuredTeasers.${idx}.category">${ft.category}</span>
+            </div>
+            <p class="text-xs font-sans text-zinc-400 mt-2 leading-relaxed" data-path="hero.featuredTeasers.${idx}.summary">${ft.summary}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between">
+            <a href="#projects" class="font-sans text-xs font-medium text-zinc-400 hover:text-white transition-colors">Explore →</a>
+            <!-- Admin Delete Button -->
+            <button type="button" 
+                    class="admin-only hidden px-2.5 py-1 rounded-md bg-red-600/90 hover:bg-red-600 text-white font-sans text-xs items-center gap-1 shadow-sm"
+                    onclick="deleteCollectionItem('featuredTeasers', '${ft.id}')">
+              <i class="fas fa-trash-alt"></i> Delete
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      // Render About / Journey
+      document.getElementById("why-cs-title").textContent = portfolioData.about.whyCsTitle;
+      document.getElementById("why-cs-text").textContent = portfolioData.about.whyCsText;
+
+      // Render Education List
+      const eduContainer = document.getElementById("education-list");
+      eduContainer.innerHTML = portfolioData.about.education.map((edu, idx) => `
+        <div class="space-glass p-6 rounded-xl border border-zinc-800 relative group spotlight-card tilt-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 font-mono text-xs" data-path="about.education.${idx}.period">${edu.period}</span>
+              <h4 class="text-lg font-sans font-semibold text-white mt-2 tracking-tight" data-path="about.education.${idx}.institution">${edu.institution}</h4>
+            </div>
+            <div class="font-sans text-xs sm:text-sm text-zinc-300 font-medium" data-path="about.education.${idx}.degree">${edu.degree}</div>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed font-sans" data-path="about.education.${idx}.details">${edu.details}</p>
+          
+          <!-- Admin Delete Button -->
+          <button type="button" 
+                  class="admin-only hidden absolute top-4 right-4 px-2.5 py-1 rounded-md bg-red-600/90 hover:bg-red-600 text-white font-sans text-xs items-center gap-1 shadow-sm"
+                  onclick="deleteCollectionItem('education', '${edu.id}')">
+            <i class="fas fa-trash-alt"></i> Delete
+          </button>
+        </div>
+      `).join("");
+
+      // Render Tech Stack Grid
+      const techContainer = document.getElementById("tech-stack-grid");
+      techContainer.innerHTML = portfolioData.about.techStack.map((item, idx) => `
+        <div class="space-glass p-4 rounded-xl border border-zinc-800 flex items-center justify-between group relative spotlight-card tilt-card">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center text-zinc-300 text-base">
+              <i class="${item.icon || 'fas fa-code'}"></i>
+            </div>
+            <div>
+              <div class="font-sans text-xs sm:text-sm font-semibold text-white" data-path="about.techStack.${idx}.name">${item.name}</div>
+              <div class="text-[11px] font-sans text-zinc-400" data-path="about.techStack.${idx}.category">${item.category}</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-mono text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 px-2 py-0.5 rounded-md">${item.level || 'Advanced'}</span>
+          
+          <!-- Admin Delete Button -->
+          <button type="button" 
+                  class="admin-only hidden absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white text-xs items-center justify-center shadow-md"
+                  onclick="deleteCollectionItem('techStack', '${item.id}')"
+                  title="Delete Tech Item">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      `).join("");
+
+      // Render Beyond Code Grid
+      const beyondContainer = document.getElementById("beyond-code-grid");
+      beyondContainer.innerHTML = portfolioData.about.beyondCode.map((bc, idx) => `
+        <div class="space-glass p-6 rounded-xl border border-zinc-800 relative group spotlight-card tilt-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center text-zinc-300 text-lg">
+              <i class="${bc.icon || 'fas fa-star'}"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 font-mono text-[11px]" data-path="about.beyondCode.${idx}.category">${bc.category || 'Personal Interest'}</span>
+          </div>
+          <h4 class="text-base font-sans font-semibold text-white mb-2 tracking-tight" data-path="about.beyondCode.${idx}.title">${bc.title}</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed font-sans" data-path="about.beyondCode.${idx}.desc">${bc.desc}</p>
+          
+          <!-- Admin Delete Button -->
+          <button type="button" 
+                  class="admin-only hidden absolute top-4 right-4 px-2 py-1 rounded-md bg-red-600/90 hover:bg-red-600 text-white font-sans text-xs items-center gap-1 shadow-sm"
+                  onclick="deleteCollectionItem('beyondCode', '${bc.id}')">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </div>
+      `).join("");
+
+      // Render Projects Filter & Grid
+      renderProjectFilters();
+      renderProjects();
+
+      // Render Certifications Grid
+      const certContainer = document.getElementById("certifications-grid");
+      certContainer.innerHTML = portfolioData.certifications.map((cert, idx) => `
+        <div class="space-glass rounded-xl overflow-hidden border border-zinc-800 flex flex-col justify-between group relative spotlight-card tilt-card">
+          <!-- Preview Image Container (Framer Hover Zoom-in scale(1.03)) -->
+          <div class="relative h-44 bg-zinc-950 border-b border-zinc-800 overflow-hidden editable-img-wrapper">
+            <img src="${cert.image}" alt="${cert.title}" class="w-full h-full object-cover object-center transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-90"></div>
+            <div class="absolute bottom-2.5 left-3.5 font-mono text-[11px] text-zinc-300 bg-zinc-950/90 px-2.5 py-1 rounded-md border border-zinc-800">
+              ISSUED: ${cert.date || '2026'}
+            </div>
+
+            <!-- Admin Edit Image URL button -->
+            <button type="button" 
+                    class="edit-overlay-btn absolute top-2.5 right-2.5 px-3 py-1 rounded-lg bg-zinc-900/90 border border-zinc-700 hover:bg-zinc-800 text-white font-mono text-xs shadow-sm z-10 transition"
+                    onclick="event.stopPropagation(); event.preventDefault(); openImageEditModal('certifications.${idx}.image')">
+              <i class="fas fa-camera"></i> Edit Image
+            </button>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="text-xs font-mono text-zinc-500 mb-1" data-path="certifications.${idx}.issuer">${cert.issuer}</div>
+              <h4 class="text-base font-sans font-semibold text-white group-hover:text-zinc-200 transition tracking-tight" data-path="certifications.${idx}.title">${cert.title}</h4>
+              <p class="text-xs font-sans text-zinc-400 mt-2 leading-relaxed" data-path="certifications.${idx}.description">${cert.description}</p>
+            </div>
+          </div>
+
+          <!-- Admin Delete Button -->
+          <button type="button" 
+                  class="admin-only hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-red-600/90 text-white font-sans text-xs items-center gap-1 shadow-sm z-20"
+                  onclick="deleteCollectionItem('certifications', '${cert.id}')">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </div>
+      `).join("");
+
+      // Render Embeds
+      const embContainer = document.getElementById("embeds-container");
+      embContainer.innerHTML = portfolioData.embeds.map((emb, idx) => `
+        <div class="space-glass p-6 rounded-xl border border-zinc-800 space-y-4 relative group spotlight-card tilt-card">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <div class="flex items-center gap-2 font-sans text-xs text-zinc-300 font-semibold" data-path="embeds.${idx}.title">
+              <i class="fas fa-terminal text-zinc-500"></i>
+              <span>${emb.title}</span>
+            </div>
+            <div class="chrome-dots">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+          </div>
+
+          <!-- Render Raw HTML or iFrame code safely -->
+          <div class="embed-content overflow-hidden">
+            ${emb.code}
+          </div>
+
+          <!-- Admin Edit Code / Delete Buttons -->
+          <div class="admin-only hidden flex items-center justify-end gap-2 pt-3 border-t border-zinc-800">
+            <button type="button" 
+                    class="px-3 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-sans text-xs flex items-center gap-1 transition"
+                    onclick="openEmbedEditModal('${emb.id}')">
+              <i class="fas fa-code"></i> Edit Embed HTML
+            </button>
+            <button type="button" 
+                    class="px-3 py-1 rounded-md bg-red-600/90 hover:bg-red-600 text-white font-sans text-xs flex items-center gap-1 transition"
+                    onclick="deleteCollectionItem('embeds', '${emb.id}')">
+              <i class="fas fa-trash-alt"></i> Delete
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      // Render Footer
+      document.getElementById("footer-copyright").textContent = portfolioData.footer.copyrightText;
+      document.getElementById("footer-tech").textContent = portfolioData.footer.techText;
+
+      // Apply admin active class and attach inline editable listeners
+      applyAdminModeState();
+      // Initialize spotlight cards mouse tracking
+      initSpotlightCards();
+      // Initialize 3D card tilt physics
+      init3DTiltCards();
+      // Initialize magnetic CTA buttons
+      initMagneticButtons();
+      // Initialize GSAP ScrollTrigger Entrance Reveals
+      initScrollAnimations();
+    }
+
+    function renderProjectFilters() {
+      const filterContainer = document.getElementById("project-filters");
+      const categories = ["All", ...(portfolioData.projectCategories || ["Web", "CLI Tools", "C++/Systems", "Hackathons"])];
+      
+      filterContainer.innerHTML = categories.map(cat => {
+        const isActive = currentFilter === cat;
+        const isAll = cat === "All";
+        return `
+          <div class="inline-flex items-center group/cat relative">
+            <button type="button" data-filter="${cat}" class="filter-btn font-sans text-xs transition ${isActive ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/40 font-semibold px-4 py-2 rounded-lg shadow-sm' : 'bg-zinc-900/60 hover:bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800/80 px-4 py-2 rounded-lg transition-all'}">
+              ${isAll ? 'All Projects' : cat}
+            </button>
+            ${(!isAll && isAdminActive) ? `
+              <button type="button" 
+                      onclick="deleteProjectCategory('${cat}')" 
+                      title="Delete Category '${cat}'"
+                      class="admin-only ml-1 w-5 h-5 rounded-full bg-red-600 hover:bg-red-500 text-white font-mono text-[11px] items-center justify-center inline-flex shadow-sm">
+                &times;
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
+      if (isAdminActive) {
+        filterContainer.innerHTML += `
+          <button type="button" 
+                  onclick="addProjectCategory()" 
+                  class="admin-only px-3 py-2 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 font-sans text-xs transition inline-flex items-center gap-1.5 shadow-sm">
+            <i class="fas fa-plus"></i> Add Category
+          </button>
+        `;
+      }
+
+      // Re-attach filter button click listeners
+      filterContainer.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter");
+          renderProjectFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const projectsGrid = document.getElementById("projects-grid");
+      const filtered = currentFilter === "All"
+        ? portfolioData.projects
+        : portfolioData.projects.filter(pr => pr.category === currentFilter);
+
+      if (filtered.length === 0) {
+        projectsGrid.innerHTML = `
+          <div class="col-span-2 space-glass p-12 rounded-xl text-center font-sans text-zinc-400">
+            <i class="fas fa-search text-3xl mb-3 text-zinc-500"></i>
+            <p>No projects found in category: <span class="text-white font-bold">${currentFilter}</span></p>
+          </div>
+        `;
+        return;
+      }
+
+      projectsGrid.innerHTML = filtered.map((pr) => {
+        const idx = portfolioData.projects.findIndex(p => p.id === pr.id);
+        return `
+          <div class="space-glass rounded-xl overflow-hidden border border-zinc-800 flex flex-col justify-between group relative spotlight-card tilt-card">
+            <!-- Project Thumbnail Image Container (Framer Hover Zoom-in scale(1.03)) -->
+            <div class="relative h-56 bg-zinc-950 border-b border-zinc-800 overflow-hidden editable-img-wrapper">
+              <img src="${pr.image}" alt="${pr.title}" class="w-full h-full object-cover object-center transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-90"></div>
+              
+              <!-- Editable Category Badge (Strategic Indigo Accent) -->
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-indigo-500/15 border border-indigo-500/30 font-mono text-xs text-indigo-300 shadow-sm" data-path="projects.${idx}.category">
+                ${pr.category}
+              </div>
+
+              <!-- Admin Edit Image URL button -->
+              <button type="button" 
+                      class="edit-overlay-btn absolute top-3 right-3 px-3 py-1 rounded-lg bg-zinc-900/90 border border-zinc-700 hover:bg-zinc-800 text-white font-mono text-xs shadow-sm z-10 transition"
+                      onclick="event.stopPropagation(); event.preventDefault(); openImageEditModal('projects.${idx}.image')">
+                <i class="fas fa-camera"></i> Edit Image
+              </button>
+
+              <!-- Admin Delete Button -->
+              <button type="button" 
+                      class="admin-only hidden absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-red-600/90 text-white font-sans text-xs items-center gap-1 shadow-sm z-20"
+                      onclick="deleteCollectionItem('projects', '${pr.id}')">
+                <i class="fas fa-trash-alt"></i> Delete
+              </button>
+            </div>
+
+            <!-- Project Card Content -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <h3 class="text-lg font-sans font-semibold text-white group-hover:text-zinc-200 transition tracking-tight" data-path="projects.${idx}.title">
+                  ${pr.title}
+                </h3>
+                <p class="text-xs sm:text-sm font-sans text-zinc-400 leading-relaxed" data-path="projects.${idx}.summary">
+                  ${pr.summary}
+                </p>
+              </div>
+
+              <!-- Tech Stack Tags -->
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                ${(pr.tags || []).map(tag => `
+                  <span class="px-2.5 py-1 rounded-md bg-zinc-900/80 border border-zinc-800 font-mono text-[11px] text-zinc-300">
+                    #${tag}
+                  </span>
+                `).join("")}
+              </div>
+
+              <!-- Action Links (Live Demo & GitHub) -->
+              <div class="pt-4 border-t border-zinc-800 flex items-center justify-between gap-3">
+                <!-- Live Demo Button (Magnetic CTA) -->
+                <div class="editable-link-wrapper relative flex-1">
+                  <a href="${pr.demoUrl}" 
+                     target="_blank" 
+                     rel="noopener noreferrer"
+                     class="magnetic-btn w-full px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white font-sans text-xs font-medium flex items-center justify-center gap-2 transition">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span>Live Demo</span>
+                  </a>
+                  <button type="button" 
+                          class="edit-overlay-btn absolute -top-2 right-1 px-2 py-0.5 rounded bg-zinc-900/90 border border-zinc-700 text-white font-mono text-[10px] shadow-sm z-20"
+                          onclick="event.stopPropagation(); event.preventDefault(); openLinkEditModal('projects.${idx}.demoLink')">
+                    <i class="fas fa-pencil"></i>
+                  </button>
+                </div>
+
+                <!-- GitHub Repository Button (Magnetic CTA) -->
+                <div class="editable-link-wrapper relative flex-1">
+                  <a href="${pr.repoUrl}" 
+                     target="_blank" 
+                     rel="noopener noreferrer"
+                     class="magnetic-btn w-full px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white font-sans text-xs font-medium flex items-center justify-center gap-2 transition">
+                    <i class="fab fa-github"></i>
+                    <span>Repository</span>
+                  </a>
+                  <button type="button" 
+                          class="edit-overlay-btn absolute -top-2 right-1 px-2 py-0.5 rounded bg-zinc-900/90 border border-zinc-700 text-white font-mono text-[10px] shadow-sm z-20"
+                          onclick="event.stopPropagation(); event.preventDefault(); openLinkEditModal('projects.${idx}.repoLink')">
+                    <i class="fas fa-pencil"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Re-apply admin UI to new project cards
+      applyAdminModeState();
+      // Re-init spotlight cards mouse tracking
+      initSpotlightCards();
+      // Re-init 3D card tilt physics
+      init3DTiltCards();
+      // Re-init magnetic CTA buttons
+      initMagneticButtons();
+      // Re-init GSAP ScrollTrigger Entrance Reveals
+      initScrollAnimations();
+    }
+
+    // ----------------------------------------------------
+    // 5. UNIVERSAL LIVE EDITABILITY (ADMIN CONTENTEDITABLE)
+    // ----------------------------------------------------
+    function applyAdminModeState() {
+      const controlBar = document.getElementById("admin-control-bar");
+      const adminOnlyElems = document.querySelectorAll(".admin-only");
+      const editableElems = document.querySelectorAll("[data-path]");
+
+      if (isAdminActive) {
+        document.body.classList.add("admin-active");
+        controlBar.classList.remove("hidden");
+        controlBar.classList.add("flex");
+        adminOnlyElems.forEach(el => el.classList.remove("hidden", "sm:hidden"));
+
+        // Enable contenteditable on every data-path text element
+        editableElems.forEach(el => {
+          el.setAttribute("contenteditable", "true");
+          el.setAttribute("spellcheck", "false");
+          
+          el.removeEventListener("input", handleTextEdit);
+          el.addEventListener("input", handleTextEdit);
+        });
+
+      } else {
+        document.body.classList.remove("admin-active");
+        controlBar.classList.add("hidden");
+        controlBar.classList.remove("flex");
+        adminOnlyElems.forEach(el => el.classList.add("hidden"));
+
+        editableElems.forEach(el => {
+          el.removeAttribute("contenteditable");
+          el.removeEventListener("input", handleTextEdit);
+        });
+      }
+    }
+
+    function handleTextEdit(event) {
+      const path = event.target.getAttribute("data-path");
+      const value = event.target.innerText;
+      setObjectValueByPath(portfolioData, path, value);
+    }
+
+    function setObjectValueByPath(obj, path, val) {
+      const parts = path.split(".");
+      let current = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const part = parts[i];
+        if (!current[part]) return;
+        current = current[part];
+      }
+      current[parts[parts.length - 1]] = val;
+    }
+
+    function syncAllEditableTextsToState() {
+      const editableElems = document.querySelectorAll("[data-path]");
+      editableElems.forEach(el => {
+        const path = el.getAttribute("data-path");
+        const val = el.innerText;
+        setObjectValueByPath(portfolioData, path, val);
+      });
+    }
+
+    // ----------------------------------------------------
+    // 6. UNIVERSAL MODAL SYSTEM (IMAGE, HERO CTAs, PROJECT LINKS & ITEMS)
+    // ----------------------------------------------------
+    let currentEditPath = null;
+
+    // A) Image Edit Modal
+    window.openImageEditModal = function(path) {
+      if (!isAdminActive) return;
+      currentEditPath = path;
+      const currentUrl = getObjectValueByPath(portfolioData, path);
+      document.getElementById("edit-image-url-input").value = currentUrl || "";
+      document.getElementById("edit-image-preview").src = currentUrl || "";
+      document.getElementById("image-edit-modal").classList.remove("hidden");
+    };
+
+    window.closeImageEditModal = function() {
+      document.getElementById("image-edit-modal").classList.add("hidden");
+      currentEditPath = null;
+    };
+
+    document.getElementById("edit-image-url-input").addEventListener("input", (e) => {
+      document.getElementById("edit-image-preview").src = e.target.value;
+    });
+
+    document.getElementById("image-edit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newUrl = document.getElementById("edit-image-url-input").value.trim();
+      if (currentEditPath && newUrl) {
+        setObjectValueByPath(portfolioData, currentEditPath, newUrl);
+        renderSite();
+        closeImageEditModal();
+        await autoSaveToFirebase("Image URL updated!");
+      }
+    });
+
+    // B) HERO CTA / SOCIAL LINK EDITOR MODAL (Dedicated 4-Field Modal)
+    let currentCtaEditIdx = null;
+
+    window.openCtaEditModal = function(idx) {
+      if (!isAdminActive) return;
+      currentCtaEditIdx = idx;
+      const btn = (portfolioData.hero.ctaButtons || [])[idx];
+      if (!btn) return;
+      document.getElementById("edit-cta-label").value = btn.label || "";
+      document.getElementById("edit-cta-url").value = btn.url || "";
+      document.getElementById("edit-cta-icon").value = btn.icon || "fas fa-link";
+      document.getElementById("edit-cta-style").value = btn.primary ? "true" : "false";
+      document.getElementById("cta-edit-modal").classList.remove("hidden");
+    };
+
+    window.closeCtaEditModal = function() {
+      document.getElementById("cta-edit-modal").classList.add("hidden");
+      currentCtaEditIdx = null;
+    };
+
+    document.getElementById("cta-edit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (currentCtaEditIdx === null) return;
+      const btn = (portfolioData.hero.ctaButtons || [])[currentCtaEditIdx];
+      if (btn) {
+        btn.label = document.getElementById("edit-cta-label").value.trim();
+        btn.url = document.getElementById("edit-cta-url").value.trim();
+        btn.icon = document.getElementById("edit-cta-icon").value.trim() || "fas fa-link";
+        btn.primary = document.getElementById("edit-cta-style").value === "true";
+        renderSite();
+        closeCtaEditModal();
+        await autoSaveToFirebase("Hero Link / CTA updated!");
+      }
+    });
+
+    // C) Link Edit Modal (For Project Demo/Repo buttons)
+    window.openLinkEditModal = function(linkIdentifier) {
+      if (!isAdminActive) return;
+      currentEditPath = linkIdentifier;
+
+      let currentLabel = "";
+      let currentUrl = "#";
+
+      if (linkIdentifier.startsWith("projects.")) {
+        const parts = linkIdentifier.split(".");
+        const idx = parseInt(parts[1], 10);
+        const type = parts[2];
+        currentLabel = type === "demoLink" ? "Live Demo" : "Repository";
+        currentUrl = type === "demoLink" ? portfolioData.projects[idx].demoUrl : portfolioData.projects[idx].repoUrl;
+      }
+
+      document.getElementById("edit-link-label-input").value = currentLabel;
+      document.getElementById("edit-link-url-input").value = currentUrl;
+      document.getElementById("link-edit-modal").classList.remove("hidden");
+    };
+
+    window.closeLinkEditModal = function() {
+      document.getElementById("link-edit-modal").classList.add("hidden");
+      currentEditPath = null;
+    };
+
+    document.getElementById("link-edit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newLabel = document.getElementById("edit-link-label-input").value.trim();
+      const newUrl = document.getElementById("edit-link-url-input").value.trim();
+
+      if (currentEditPath) {
+        if (currentEditPath.startsWith("projects.")) {
+          const parts = currentEditPath.split(".");
+          const idx = parseInt(parts[1], 10);
+          const type = parts[2];
+          if (type === "demoLink") portfolioData.projects[idx].demoUrl = newUrl;
+          if (type === "repoLink") portfolioData.projects[idx].repoUrl = newUrl;
+        }
+        renderSite();
+        closeLinkEditModal();
+        await autoSaveToFirebase("Project link updated!");
+      }
+    });
+
+    // D) Add New Item Modal & Deletion
+    let currentAddCollection = null;
+
+    window.openAddItemModal = function(collectionName) {
+      if (!isAdminActive) return;
+      currentAddCollection = collectionName;
+      const container = document.getElementById("add-item-fields-container");
+      const titleEl = document.getElementById("add-item-modal-title");
+      container.innerHTML = "";
+
+      if (collectionName === "ctaButtons") {
+        titleEl.innerHTML = `<i class="fas fa-link text-emerald-400"></i> Add Hero Link / CTA Button`;
+        container.innerHTML = `
+          <div>
+            <label class="block text-slate-300 mb-1">BUTTON / LINK LABEL</label>
+            <input type="text" name="label" required placeholder="Twitter / X / Discord / Blog" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">TARGET URL (HREF OR MAILTO)</label>
+            <input type="text" name="url" required placeholder="https://twitter.com/... or mailto:email@domain.com" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">ICON CLASS (FontAwesome)</label>
+            <input type="text" name="icon" value="fab fa-twitter" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">BUTTON STYLE</label>
+            <select name="primary" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white">
+              <option value="false">Secondary (Glassmorphic Button)</option>
+              <option value="true">Primary (Electric Indigo Accent)</option>
+            </select>
+          </div>
+        `;
+      } else if (collectionName === "featuredTeasers") {
+        titleEl.innerHTML = `<i class="fas fa-terminal text-emerald-400"></i> Add Featured Teaser Item`;
+        container.innerHTML = `
+          <div>
+            <label class="block text-slate-300 mb-1">PROJECT TITLE</label>
+            <input type="text" name="title" required placeholder="Distributed File System" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">CATEGORY</label>
+            <input type="text" name="category" required placeholder="e.g. CLI Tools, Web, Systems" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">SUMMARY (1-2 SENTENCES)</label>
+            <textarea name="summary" rows="2" required placeholder="High-throughput cloud storage engine..." class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white"></textarea>
+          </div>
+        `;
+      } else if (collectionName === "education") {
+        titleEl.innerHTML = `<i class="fas fa-graduation-cap text-emerald-400"></i> Add Education Item`;
+        container.innerHTML = `
+          <div>
+            <label class="block text-slate-300 mb-1">PERIOD (e.g. 2026 - 2030)</label>
+            <input type="text" name="period" required value="2026 - 2030" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">INSTITUTION</label>
+            <input type="text" name="institution" required placeholder="SRM University AP" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">DEGREE / TRACK</label>
+            <input type="text" name="degree" required placeholder="B.Tech Computer Science & Engineering" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">DETAILS & HONORS</label>
+            <textarea name="details" rows="2" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white"></textarea>
+          </div>
+        `;
+      } else if (collectionName === "techStack") {
+        titleEl.innerHTML = `<i class="fas fa-layer-group text-emerald-400"></i> Add Tech Stack Item`;
+        container.innerHTML = `
+          <div>
+            <label class="block text-slate-300 mb-1">TECHNOLOGY NAME</label>
+            <input type="text" name="name" required placeholder="Docker / Kubernetes" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">CATEGORY (ANY CUSTOM NAME)</label>
+            <input type="text" name="category" required placeholder="e.g. Languages, Tools & OS, Core CS, AI/ML" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">FONTAWESOME ICON CLASS</label>
+            <input type="text" name="icon" value="fas fa-terminal" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+        `;
+      } else if (collectionName === "beyondCode") {
+        titleEl.innerHTML = `<i class="fas fa-compass text-emerald-400"></i> Add Beyond Code Item`;
+        container.innerHTML = `
+          <div>
+            <label class="block text-slate-300 mb-1">INTEREST TITLE</label>
+            <input type="text" name="title" required placeholder="Astrophotography" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">CATEGORY (ANY CUSTOM NAME)</label>
+            <input type="text" name="category" required value="Science & Aerospace" placeholder="e.g. Science, Sports, Art, Open Source" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">DESCRIPTION</label>
+            <textarea name="desc" rows="2" required placeholder="Capturing deep-space objects..." class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">ICON CLASS</label>
+            <input type="text" name="icon" value="fas fa-star" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+        `;
+      } else if (collectionName === "projects") {
+        titleEl.innerHTML = `<i class="fas fa-project-diagram text-emerald-400"></i> Add New Project`;
+        const categories = portfolioData.projectCategories || ["Web", "CLI Tools", "C++/Systems", "Hackathons"];
+        container.innerHTML = `
+          <div>
+            <label class="block text-slate-300 mb-1">PROJECT TITLE</label>
+            <input type="text" name="title" required placeholder="Autonomous Robotics Controller" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">CATEGORY (ANY CUSTOM OR EXISTING NAME)</label>
+            <input type="text" name="category" required list="project-category-suggestions" placeholder="Enter category (e.g. Web, CLI Tools, AI/ML)" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+            <datalist id="project-category-suggestions">
+              ${categories.map(c => `<option value="${c}"></option>`).join("")}
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">SUMMARY</label>
+            <textarea name="summary" rows="2" required placeholder="Real-time control algorithms..." class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">IMAGE URL</label>
+            <input type="url" name="image" value="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">TAGS (COMMA SEPARATED)</label>
+            <input type="text" name="tags" value="C++, Linux, RealTime" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-slate-300 mb-1">DEMO URL</label>
+              <input type="text" name="demoUrl" value="#hero" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+            </div>
+            <div>
+              <label class="block text-slate-300 mb-1">REPO URL</label>
+              <input type="text" name="repoUrl" value="https://github.com/nikhil-yadav" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+            </div>
+          </div>
+        `;
+      } else if (collectionName === "certifications") {
+        titleEl.innerHTML = `<i class="fas fa-award text-emerald-400"></i> Add Certification / Award`;
+        container.innerHTML = `
+          <div>
+            <label class="block text-slate-300 mb-1">CERTIFICATE / AWARD TITLE</label>
+            <input type="text" name="title" required placeholder="AWS Cloud Practitioner / Olympiad Gold" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">ISSUER</label>
+            <input type="text" name="issuer" required placeholder="Amazon Web Services" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">YEAR</label>
+            <input type="text" name="date" value="2026" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">DESCRIPTION</label>
+            <textarea name="description" rows="2" placeholder="Earned credential with 98% score..." class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">IMAGE PREVIEW URL</label>
+            <input type="url" name="image" value="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+        `;
+      } else if (collectionName === "embeds") {
+        titleEl.innerHTML = `<i class="fas fa-code text-emerald-400"></i> Add Dynamic Embed`;
+        container.innerHTML = `
+          <div>
+            <label class="block text-slate-300 mb-1">EMBED WIDGET TITLE</label>
+            <input type="text" name="title" required placeholder="Spotify Coding Playlist / YouTube Video" class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 mb-1">RAW HTML OR IFRAME EMBED CODE</label>
+            <textarea name="code" rows="5" required placeholder='<iframe src="https://open.spotify.com/embed/..." ...></iframe>' class="w-full px-3 py-2.5 rounded-lg bg-slate-900/90 border border-white/10 text-white font-mono text-xs"></textarea>
+          </div>
+        `;
+      }
+
+      document.getElementById("add-item-modal").classList.remove("hidden");
+    };
+
+    window.closeAddItemModal = function() {
+      document.getElementById("add-item-modal").classList.add("hidden");
+      currentAddCollection = null;
+    };
+
+    document.getElementById("add-item-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentAddCollection) return;
+
+      const formData = new FormData(e.target);
+      const newId = `item-${Date.now()}`;
+      const obj = { id: newId };
+
+      formData.forEach((value, key) => {
+        if (key === "tags") {
+          obj[key] = value.split(",").map(s => s.trim()).filter(Boolean);
+        } else {
+          obj[key] = value;
+        }
+      });
+
+      if (currentAddCollection === "ctaButtons") {
+        if (!portfolioData.hero) portfolioData.hero = {};
+        if (!portfolioData.hero.ctaButtons) portfolioData.hero.ctaButtons = [];
+        obj.primary = (obj.primary === "true" || obj.primary === true);
+        portfolioData.hero.ctaButtons.push(obj);
+      } else if (currentAddCollection === "featuredTeasers") {
+        if (!portfolioData.hero) portfolioData.hero = {};
+        if (!portfolioData.hero.featuredTeasers) portfolioData.hero.featuredTeasers = [];
+        portfolioData.hero.featuredTeasers.push(obj);
+      } else if (currentAddCollection === "education") {
+        if (!portfolioData.about) portfolioData.about = {};
+        if (!portfolioData.about.education) portfolioData.about.education = [];
+        portfolioData.about.education.push(obj);
+      } else if (currentAddCollection === "techStack") {
+        if (!portfolioData.about) portfolioData.about = {};
+        if (!portfolioData.about.techStack) portfolioData.about.techStack = [];
+        portfolioData.about.techStack.push(obj);
+      } else if (currentAddCollection === "beyondCode") {
+        if (!portfolioData.about) portfolioData.about = {};
+        if (!portfolioData.about.beyondCode) portfolioData.about.beyondCode = [];
+        portfolioData.about.beyondCode.push(obj);
+      } else if (currentAddCollection === "projects") {
+        if (!portfolioData.projects) portfolioData.projects = [];
+        if (!portfolioData.projectCategories) portfolioData.projectCategories = ["Web", "CLI Tools", "C++/Systems", "Hackathons"];
+        portfolioData.projects.push(obj);
+        if (obj.category && !portfolioData.projectCategories.includes(obj.category)) {
+          portfolioData.projectCategories.push(obj.category);
+        }
+      } else if (currentAddCollection === "certifications") {
+        if (!portfolioData.certifications) portfolioData.certifications = [];
+        portfolioData.certifications.push(obj);
+      } else if (currentAddCollection === "embeds") {
+        if (!portfolioData.embeds) portfolioData.embeds = [];
+        obj.type = "html";
+        portfolioData.embeds.push(obj);
+      }
+
+      renderSite();
+      closeAddItemModal();
+      await autoSaveToFirebase("Item added!");
+    });
+
+    window.deleteCollectionItem = async function(collectionName, itemId) {
+      if (!isAdminActive) return;
+      if (!confirm("Are you sure you want to delete this item?")) return;
+
+      if (collectionName === "ctaButtons") {
+        if (!portfolioData.hero) portfolioData.hero = {};
+        portfolioData.hero.ctaButtons = (portfolioData.hero.ctaButtons || []).filter(item => item.id !== itemId);
+      } else if (collectionName === "featuredTeasers") {
+        if (!portfolioData.hero) portfolioData.hero = {};
+        portfolioData.hero.featuredTeasers = (portfolioData.hero.featuredTeasers || []).filter(item => item.id !== itemId);
+      } else if (collectionName === "education") {
+        if (!portfolioData.about) portfolioData.about = {};
+        portfolioData.about.education = (portfolioData.about.education || []).filter(item => item.id !== itemId);
+      } else if (collectionName === "techStack") {
+        if (!portfolioData.about) portfolioData.about = {};
+        portfolioData.about.techStack = (portfolioData.about.techStack || []).filter(item => item.id !== itemId);
+      } else if (collectionName === "beyondCode") {
+        if (!portfolioData.about) portfolioData.about = {};
+        portfolioData.about.beyondCode = (portfolioData.about.beyondCode || []).filter(item => item.id !== itemId);
+      } else if (collectionName === "projects") {
+        portfolioData.projects = (portfolioData.projects || []).filter(item => item.id !== itemId);
+      } else if (collectionName === "certifications") {
+        portfolioData.certifications = (portfolioData.certifications || []).filter(item => item.id !== itemId);
+      } else if (collectionName === "embeds") {
+        portfolioData.embeds = (portfolioData.embeds || []).filter(item => item.id !== itemId);
+      }
+
+      renderSite();
+      await autoSaveToFirebase("Item removed!");
+    };
+
+    // Category Management for Projects
+    window.addProjectCategory = async function() {
+      if (!isAdminActive) return;
+      const newCat = prompt("Enter new project category name (e.g. AI/ML, Cloud, Systems):");
+      if (newCat && newCat.trim()) {
+        const clean = newCat.trim();
+        if (!portfolioData.projectCategories) portfolioData.projectCategories = ["Web", "CLI Tools", "C++/Systems", "Hackathons"];
+        if (!portfolioData.projectCategories.includes(clean)) {
+          portfolioData.projectCategories.push(clean);
+          renderProjectFilters();
+          await autoSaveToFirebase(`Category '${clean}' added!`);
+        } else {
+          showToast("info", `Category '${clean}' already exists.`);
+        }
+      }
+    };
+
+    window.deleteProjectCategory = async function(cat) {
+      if (!isAdminActive) return;
+      if (!confirm(`Delete project category '${cat}'?`)) return;
+      portfolioData.projectCategories = (portfolioData.projectCategories || []).filter(c => c !== cat);
+      if (currentFilter === cat) currentFilter = "All";
+      renderProjectFilters();
+      renderProjects();
+      await autoSaveToFirebase(`Category '${cat}' deleted!`);
+    };
+
+    // Embed Edit Code modal helper
+    window.openEmbedEditModal = async function(embedId) {
+      if (!isAdminActive) return;
+      const emb = portfolioData.embeds.find(e => e.id === embedId);
+      if (!emb) return;
+      const newCode = prompt("Edit Raw HTML / iFrame Embed Code:", emb.code);
+      if (newCode !== null) {
+        emb.code = newCode;
+        renderSite();
+        await autoSaveToFirebase("Embed code updated!");
+      }
+    };
+
+    function getObjectValueByPath(obj, path) {
+      const parts = path.split(".");
+      let current = obj;
+      for (const part of parts) {
+        if (!current) return undefined;
+        current = current[part];
+      }
+      return current;
+    }
+
+    // ----------------------------------------------------
+    // 7. SECRET ADMIN TRIGGER & AUTHENTICATION
+    // ----------------------------------------------------
+    const adminTrigger = document.getElementById("admin-trigger");
+    const loginModal = document.getElementById("login-modal");
+
+    adminTrigger.addEventListener("click", () => {
+      if (isAdminActive) {
+        showToast("info", "Admin Mode is already active!");
+        return;
+      }
+      loginModal.classList.remove("hidden");
+    });
+
+    window.closeLoginModal = function() {
+      loginModal.classList.add("hidden");
+      document.getElementById("login-error-msg").classList.add("hidden");
+    };
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value.trim();
+      const errorMsg = document.getElementById("login-error-msg");
+      errorMsg.classList.add("hidden");
+
+      if (auth) {
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          closeLoginModal();
+          isAdminActive = true;
+          applyAdminModeState();
+          showToast("success", `Authenticated successfully.`);
+        } catch (err) {
+          console.error("Auth error:", err);
+          errorMsg.textContent = `Firebase Auth: ${err.message}`;
+          errorMsg.classList.remove("hidden");
+        }
+      } else {
+        errorMsg.textContent = "Firebase Auth not reachable.";
+        errorMsg.classList.remove("hidden");
+      }
+    });
+
+    // Handle Firebase Auth state changes
+    if (auth) {
+      onAuthStateChanged(auth, (user) => {
+        if (user && user.email === "admin@nikhil-portfolio.dev") {
+          isAdminActive = true;
+          applyAdminModeState();
+          console.log("🛠️ Admin Logged In");
+        } else {
+          isAdminActive = false;
+          applyAdminModeState();
+        }
+      });
+    }
+
+    // Admin Control Bar Actions
+    document.getElementById("admin-save-btn").addEventListener("click", saveToFirestore);
+    
+    document.getElementById("admin-reload-btn").addEventListener("click", async () => {
+      await loadFromFirestore();
+      showToast("info", "Reloaded latest state from Firestore.");
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
+      if (auth) {
+        try {
+          await signOut(auth);
+        } catch (e) {}
+      }
+      isAdminActive = false;
+      applyAdminModeState();
+      showToast("info", "Logged out from Admin Mode.");
+    });
+
+    // ----------------------------------------------------
+    // 8. TOAST NOTIFICATION HELPER
+    // ----------------------------------------------------
+    function showToast(type, message) {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toast-icon");
+      const text = document.getElementById("toast-message");
+
+      toast.className = "fixed top-6 right-6 z-50 max-w-sm px-5 py-3 rounded-xl shadow-2xl font-sans text-xs flex items-center gap-3 transition-all duration-300 border backdrop-blur-xl";
+      
+      if (type === "success") {
+        toast.classList.add("bg-emerald-950/90", "text-emerald-200", "border-emerald-500/40");
+        icon.innerHTML = `<i class="fas fa-check-circle text-emerald-400"></i>`;
+      } else if (type === "error") {
+        toast.classList.add("bg-red-950/90", "text-red-200", "border-red-500/40");
+        icon.innerHTML = `<i class="fas fa-exclamation-triangle text-red-400"></i>`;
+      } else {
+        toast.classList.add("bg-zinc-900/90", "text-zinc-200", "border-zinc-500/40");
+        icon.innerHTML = `<i class="fas fa-info-circle text-zinc-400"></i>`;
+      }
+
+      text.textContent = message;
+      toast.classList.remove("hidden");
+
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 4000);
+    }
+
+    // ----------------------------------------------------
+    // 9. MOBILE MENU TOGGLE
+    // ----------------------------------------------------
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    mobileMenu.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // ----------------------------------------------------
+    // 10. STATIC STARFIELD HTML5 CANVAS (NO MOTION / NO ANIMATION)
+    // ----------------------------------------------------
+    const canvas = document.getElementById("starfield");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      drawStaticStars();
+    }
+
+    function drawStaticStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const numStars = 100;
+      for (let i = 0; i < numStars; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const size = Math.random() * 1.5 + 0.3;
+        const alpha = Math.random() * 0.4 + 0.1;
+
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(228, 228, 231, ${alpha})`;
+        ctx.fill();
+      }
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // ----------------------------------------------------
+    // 11. HIGH-CRAFT FRAMER-LEVEL ANIMATION & PHYSICS ENGINE
+    // ----------------------------------------------------
+    function initSpotlightCards() {
+      const cards = document.querySelectorAll('.spotlight-card');
+      cards.forEach(card => {
+        if (!card.dataset.spotlightInit) {
+          card.dataset.spotlightInit = "true";
+          card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+          });
+        }
+      });
+    }
+
+    function init3DTiltCards() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach(card => {
+        if (!card.dataset.tiltInit) {
+          card.dataset.tiltInit = "true";
+          card.style.transformStyle = "preserve-3d";
+          card.style.perspective = "1000px";
+
+          card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -4.5;
+            const rotateY = ((x - centerX) / centerX) * 4.5;
+
+            gsap.to(card, {
+              rotateX: rotateX,
+              rotateY: rotateY,
+              y: -4,
+              duration: 0.4,
+              ease: "power2.out",
+              transformPerspective: 1000
+            });
+          });
+
+          card.addEventListener('mouseleave', () => {
+            gsap.to(card, {
+              rotateX: 0,
+              rotateY: 0,
+              y: 0,
+              duration: 0.6,
+              ease: "power3.out"
+            });
+          });
+        }
+      });
+    }
+
+    function initMagneticButtons() {
+      const buttons = document.querySelectorAll('.magnetic-btn, #admin-trigger');
+      buttons.forEach(btn => {
+        if (!btn.dataset.magneticInit) {
+          btn.dataset.magneticInit = "true";
+          const xTo = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3.out" });
+          const yTo = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3.out" });
+
+          btn.addEventListener('mousemove', e => {
+            const rect = btn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const deltaX = (e.clientX - centerX) * 0.28;
+            const deltaY = (e.clientY - centerY) * 0.28;
+            xTo(deltaX);
+            yTo(deltaY);
+          });
+
+          btn.addEventListener('mouseleave', () => {
+            xTo(0);
+            yTo(0);
+          });
+        }
+      });
+    }
+
+    function initScrollAnimations() {
+      if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Kill previous ScrollTrigger instances to prevent duplicate triggers on re-render
+      ScrollTrigger.getAll().forEach(t => t.kill());
+
+      // Staggered entrance reveals for Section Headers
+      gsap.utils.toArray("section h2, section h3").forEach(header => {
+        gsap.fromTo(header,
+          { y: 40, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: header,
+              start: "top 92%",
+              toggleActions: "play none none none"
+            }
+          }
+        );
+      });
+
+      // Staggered entrance reveals for Card Grids
+      const grids = [
+        "#hero-stats-container > div",
+        "#featured-projects-teaser > div",
+        "#education-list > div",
+        "#tech-stack-grid > div",
+        "#beyond-code-grid > div",
+        "#projects-grid > div",
+        "#certifications-grid > div",
+        "#embeds-container > div"
+      ];
+
+      grids.forEach(selector => {
+        const items = document.querySelectorAll(selector);
+        if (items.length > 0) {
+          gsap.fromTo(items,
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.08,
+              ease: "back.out(1.2)",
+              scrollTrigger: {
+                trigger: items[0],
+                start: "top 92%",
+                toggleActions: "play none none none"
+              }
+            }
+          );
+        }
+      });
+    }
+
+    // ----------------------------------------------------
+    // 12. INITIAL PAGE LOAD & RENDER
+    // ----------------------------------------------------
+    window.addEventListener("DOMContentLoaded", async () => {
+      await loadFromFirestore();
+    });
+  </script>
+</body>
+</html>
